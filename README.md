@@ -8,7 +8,7 @@ GALE combines structured interview questions with a progression system, spaced r
 
 - **Algorithm practice:** Question cards and explanations organized across six learning zones.
 - **Progression:** Mastery, skill ratings, review scheduling, and daily-session streaks.
-- **Interview game loop:** Recruiter-interest meters, company-themed interview rounds, and simulated career offers. Companies and compensation are fictional game mechanics, not actual recruiting opportunities. Company names and logos are illustrative only; GALE is not affiliated with or endorsed by those organizations.
+- **Interview game loop:** Recruiter-interest meters, company-themed interview rounds, and simulated career offers. Companies and compensation are fictional game mechanics, not actual recruiting opportunities. Company names and logos are illustrative identifiers only; GALE is not affiliated with or endorsed by those organizations. Company marks belong to their respective owners and are not covered by this repository's MIT license. See [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) for details.
 - **Lessons and review:** Concept explanations and follow-up practice tied to missed questions.
 - **Optional AI:** A user-provided Gemini API key enables AI-assisted interactions. Core practice works without a key.
 

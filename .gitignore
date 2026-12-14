@@ -1,0 +1,12 @@
+# Swift and Xcode-generated files
+.swift-module-cache/
+.build/
+DerivedData/
+*.xcuserstate
+*.xcscmblueprint
+*.xccheckout
+xcuserdata/
+.DS_Store
+.env
+.env.*
+!.env.example

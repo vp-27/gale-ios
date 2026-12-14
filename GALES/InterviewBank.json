@@ -1,0 +1,1059 @@
+[
+  {
+    "id": "meta_valid_palindrome_ii",
+    "title": "Almost-Palindrome Check",
+    "description": "Meta's username filter flags strings that become palindromes after deleting at most one character. Given s, which approach is correct and runs in O(n)?",
+    "type": "multiple_choice",
+    "options": [
+      "Two pointers; on first mismatch, test s[l+1..r] or s[l..r-1]",
+      "Two pointers; on first mismatch, always skip the left character",
+      "Count letters; true if at most two letters have odd counts",
+      "Two pointers; on mismatch, skip the side whose next char matches"
+    ],
+    "correctIndex": 0,
+    "explanation": "You get one deletion, so at the first mismatch you must try both deletions, and each check is linear. Picking a side from its neighbor fails on \"abbab\": the neighbor test skips the left 'a' and fails, but deleting the last 'b' gives \"abba\". Counting letters ignores order, so \"aabb\" passes even though no single deletion makes it a palindrome.",
+    "difficulty": "easy",
+    "pattern": "Two Pointers",
+    "companySurge": "META_SURGE",
+    "inspiredBy": "LeetCode 680 Valid Palindrome II (palindrome after removing one character) — https://www.interviewquery.com/guides/meta-software-engineer",
+    "parts": [
+      {
+        "id": "meta_valid_palindrome_ii_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Up to k deletions",
+        "description": "Now you may delete up to k characters, and k can be as large as n. How do you decide whether s can become a palindrome?",
+        "options": [
+          "Longest palindromic subsequence DP; valid if n − LPS ≤ k",
+          "Branch both ways on each mismatch; this stays O(n) for any k",
+          "Count mismatched pairs from both ends; valid if count ≤ k",
+          "Greedily delete the left character at each mismatch, up to k times"
+        ],
+        "correctIndex": 0,
+        "explanation": "The fewest deletions that leave a palindrome is n minus the longest palindromic subsequence, an O(n²) interval DP. Branching on both sides is correct, but it costs O(2^k · n), not O(n). Counting mismatched pairs assumes the pairing never shifts, but one deletion re-aligns every pair after it.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "meta_kth_largest_stream",
+    "title": "K-th Largest Score",
+    "description": "Meta's feed ranker holds n = 10^7 relevance scores (arbitrary doubles) in an array and needs the k-th largest, k = 100. Which approach has the best average-case time?",
+    "type": "multiple_choice",
+    "options": [
+      "Quickselect partitioning around random pivots: O(n) average",
+      "Min-heap of size k over all scores: O(n log k)",
+      "Sort scores descending and index k − 1: O(n log n)",
+      "Bucket the scores by value and scan buckets: O(n) always"
+    ],
+    "correctIndex": 0,
+    "explanation": "Quickselect throws away one side of each partition, so its expected work is n + n/2 + … = O(n). A size-k heap is a solid answer but still pays log k per element. Buckets only work for a bounded integer range, not arbitrary doubles.",
+    "difficulty": "medium",
+    "pattern": "Heap / Priority Queue",
+    "companySurge": "META_SURGE",
+    "inspiredBy": "LeetCode 215 Kth Largest Element in an Array (+ LeetCode 703 stream follow-up) — https://www.interviewquery.com/guides/meta-software-engineer",
+    "parts": [
+      {
+        "id": "meta_kth_largest_stream_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Unbounded stream",
+        "description": "Scores now stream in forever. After each score arrives, report the current k-th largest. You get O(k) memory and O(log k) per score.",
+        "options": [
+          "Size-k min-heap: push, pop if size > k, report the top",
+          "Size-k max-heap: push, pop if size > k, report the top",
+          "Rerun quickselect over every score seen after each arrival",
+          "Sorted array of size k with linear-scan insertion each time"
+        ],
+        "correctIndex": 0,
+        "explanation": "A min-heap holding the k largest scores has the k-th largest at its root, and each update costs O(log k). With a max-heap you'd evict the largest scores and report the wrong value. Rerunning quickselect needs O(n) memory, and a sorted array costs O(k) per insert.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "google_number_of_islands",
+    "title": "Count Map Islands",
+    "description": "Google Maps marks land as 1 and water as 0. Cells connect only up, down, left, and right. How many islands does this grid contain?",
+    "type": "multiple_choice",
+    "options": [
+      "4 islands",
+      "1 island",
+      "3 islands",
+      "5 islands"
+    ],
+    "correctIndex": 0,
+    "explanation": "Flood-fill from each unvisited 1 to find the islands: the top-left 2×2 block, the single cell at (1,3), the single cell at (2,2), and the pair at the bottom right. Counting diagonal neighbors would join everything into 1 island, which the problem rules out.",
+    "difficulty": "medium",
+    "pattern": "Graph BFS / DFS",
+    "companySurge": "GOOGLE_SURGE",
+    "inspiredBy": "LeetCode 200 Number of Islands — reported in https://leetcode.com/discuss/post/8546037/google-swe-intern-2025-interview-experie-exdm/",
+    "code": "11000\n11010\n00100\n00011",
+    "parts": [
+      {
+        "id": "google_number_of_islands_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Land added over time",
+        "description": "The grid starts as all water. You get k operations, each turning one cell into land. After each one, report the island count. A grid-wide DFS per operation is too slow.",
+        "options": [
+          "Union-Find: make the cell a new set, union with land neighbors",
+          "Add 1 per new cell and subtract 1 per adjacent land cell",
+          "BFS from the new cell only; add 1 if it touches no land",
+          "Rerun DFS over the whole grid after every operation"
+        ],
+        "correctIndex": 0,
+        "explanation": "Union-Find adds 1 for the new cell and subtracts 1 only when a union actually merges two different sets, about O(α) per operation. Subtracting once per land neighbor over-counts when two neighbors already belong to the same island. A grid-wide rerun per operation costs O(k·mn).",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "google_partition_equal_subset",
+    "title": "Balance Two Machines",
+    "description": "Google Cloud must split job runtimes between two identical machines so both finish at exactly the same time. Which approach always decides this correctly?",
+    "type": "multiple_choice",
+    "options": [
+      "Subset-sum DP: can some subset reach total/2? O(n·sum)",
+      "Sort descending; give each job to the currently lighter machine",
+      "Sort, then two pointers from both ends balancing the two sums",
+      "Return true whenever the total runtime is an even number"
+    ],
+    "correctIndex": 0,
+    "explanation": "The split exists exactly when some subset sums to total/2, which is a boolean subset-sum DP. Greedy fails on [3,3,2,2,2]: it ends at 7 vs 5, but {3,3} and {2,2,2} both sum to 6. An even total is necessary but not sufficient.",
+    "difficulty": "medium",
+    "pattern": "Dynamic Programming",
+    "companySurge": "GOOGLE_SURGE",
+    "inspiredBy": "LeetCode 416 Partition Equal Subset Sum — reported in https://leetcode.com/discuss/post/8546037/google-swe-intern-2025-interview-experie-exdm/",
+    "parts": [
+      {
+        "id": "google_partition_equal_subset_p2",
+        "partNumber": 2,
+        "title": "Follow-up: 1-D DP direction",
+        "description": "You compress the DP to one boolean array dp[0..target]. For each job x, you set dp[j] |= dp[j − x]. The interviewer asks why j must loop from target down to x.",
+        "options": [
+          "Descending keeps dp[j − x] from the previous job, so each job is used once",
+          "Either direction works; descending only improves cache locality",
+          "Descending matters only when the input has duplicate runtimes",
+          "Descending lets the loop exit early once dp[target] is true"
+        ],
+        "correctIndex": 0,
+        "explanation": "Looping upward reads values the same job has already updated, so a job can be counted more than once. With [1,2,5] (target 4), an upward loop reaches 4 as 2+2 and wrongly returns true. Duplicates have nothing to do with it, since the bug is reusing one job.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "amazon_top_k_frequent",
+    "title": "Top K Search Queries",
+    "description": "Given Amazon search logs, return the k most frequent query strings. The interviewer wants O(n) time, not O(n log k). What do you do?",
+    "type": "multiple_choice",
+    "options": [
+      "Count in a hash map, bucket by frequency, scan buckets from the top",
+      "Count in a hash map, keep a size-k min-heap of (count, query)",
+      "Count in a hash map, sort entries by count, take the first k",
+      "Sort the queries, count equal runs with two pointers, take top k"
+    ],
+    "correctIndex": 0,
+    "explanation": "A frequency is at most n, so an array of n+1 buckets holds the queries by count, and reading from the top bucket gives the top k in O(n). The heap is the usual answer but costs O(n log k). Both sorting answers are O(n log n).",
+    "difficulty": "medium",
+    "pattern": "Hash Map",
+    "companySurge": "AMAZON_SURGE",
+    "inspiredBy": "LeetCode 347 Top K Frequent Elements (with stream / out-of-memory follow-up) — https://leetcode.com/discuss/post/229125/amazon-sde-1-interview-experience-and-su-t4ty/",
+    "parts": [
+      {
+        "id": "amazon_top_k_frequent_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Logs exceed memory",
+        "description": "The logs are 2 TB on disk. RAM can hold counts for about 1% of the distinct queries. You still need the exact top k.",
+        "options": [
+          "Hash-partition queries into shards, count each shard, merge shard top-k",
+          "Split the file into equal chunks, take each chunk's top k, merge",
+          "Stream once, keeping only a size-k heap of queries seen so far",
+          "Count a random 1% sample of lines and rank from the sample"
+        ],
+        "correctIndex": 0,
+        "explanation": "Hashing by query sends every copy of a query to the same shard, so each shard's counts are exact and fit in memory. Splitting by file position scatters one query's count across chunks, so a query that is common overall can miss every chunk's top k. Sampling gives only an approximate ranking.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "amazon_root_to_leaf_sum",
+    "title": "Warehouse Route Sum",
+    "description": "An Amazon warehouse routing tree is shown below. Does a root-to-leaf path sum to 3?",
+    "type": "multiple_choice",
+    "options": [
+      "No: 1→2 stops at node 2, which still has a child",
+      "Yes: 1→2 sums to 3, and node 2 has a null left child",
+      "Yes: node 3 is a leaf whose own value is 3",
+      "Yes: any root-to-node path summing to 3 should count"
+    ],
+    "correctIndex": 0,
+    "explanation": "A leaf has no children, and node 2 has a right child, 4. The only root-to-leaf paths are 1→2→4 = 7 and 1→3 = 4, so the answer is no. The tempting bug returns true on reaching a null child, which treats a one-child node like node 2 as a leaf.",
+    "difficulty": "easy",
+    "pattern": "Tree Traversal",
+    "companySurge": "AMAZON_SURGE",
+    "inspiredBy": "LeetCode 112 Path Sum (root-to-leaf DFS with extra constraints) — https://leetcode.com/discuss/post/8029194/amazon-interview-sde-1-selected-by-anony-qatd/",
+    "code": "      1\n     / \\\n    2   3\n     \\\n      4",
+    "parts": [
+      {
+        "id": "amazon_root_to_leaf_sum_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Any downward path",
+        "description": "Now count every downward path (any start node, any lower end node) that sums to the target. Values can be negative, and you need O(n) time.",
+        "options": [
+          "DFS with a prefix-sum count map; add on entry, remove on backtrack",
+          "Sliding window over the current root-to-node path during DFS",
+          "Prefix-sum count map shared across branches, never decremented",
+          "Run a root-to-leaf path-sum DFS from every node, total the counts"
+        ],
+        "correctIndex": 0,
+        "explanation": "At each node, the number of valid paths ending there is count[prefix − target], the same trick as subarray-sum-equals-k. You remove the node's prefix on backtrack so sibling branches don't match each other. A sliding window breaks with negative values, and starting a DFS at every node costs O(n²) and only counts paths ending at leaves.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "microsoft_median_stream",
+    "title": "Streaming Latency Median",
+    "description": "Azure telemetry streams request latencies. Support addNum(x) and findMedian(). Which design gives O(log n) add and O(1) median?",
+    "type": "multiple_choice",
+    "options": [
+      "Max-heap for the lower half, min-heap for the upper half, balanced",
+      "One min-heap; pop half the elements to read the median, then restore",
+      "Sorted array with binary-search insertion; read the middle index",
+      "Two heaps split by arrival order: first half and second half"
+    ],
+    "correctIndex": 0,
+    "explanation": "With the two halves split by value and kept within one element in size, the median is at one or both heap tops. Binary search finds the insert spot in O(log n), but shifting elements makes array insertion O(n). Splitting by arrival order says nothing about which values sit in the middle.",
+    "difficulty": "hard",
+    "pattern": "Heap / Priority Queue",
+    "companySurge": "MICROSOFT_SURGE",
+    "inspiredBy": "LeetCode 295 Find Median from Data Stream — https://leetcode.com/discuss/interview-experience/995882/microsoft-new-grad-redmond-dec-2020-offer",
+    "parts": [
+      {
+        "id": "microsoft_median_stream_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Bounded integer values",
+        "description": "Now every latency is an integer from 0 to 100 ms. Can you beat the two-heap design?",
+        "options": [
+          "Count array of 101 buckets; walk cumulative counts to the median",
+          "No: two heaps remain optimal regardless of the value range",
+          "Track a running mean; with bounded integers it equals the median",
+          "Count array, then binary search it, since bucket counts are sorted"
+        ],
+        "correctIndex": 0,
+        "explanation": "With 101 possible values, add is an O(1) increment and the median is a scan of at most 101 buckets, which is constant time. The value range lets you beat the comparison-based bound. Bucket counts aren't sorted, so binary search on them is meaningless, and a mean is not a median.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "microsoft_longest_k_distinct",
+    "title": "Longest K-Distinct Run",
+    "description": "A Microsoft log tokenizer needs the longest substring with at most k distinct characters. For s = \"abcbbcaddda\" and k = 2, what is the length?",
+    "type": "multiple_choice",
+    "options": [
+      "5",
+      "4",
+      "6",
+      "7"
+    ],
+    "correctIndex": 0,
+    "explanation": "Grow the window to the right, and when it holds k+1 distinct characters, shrink from the left until it is back to k. The best windows are \"bcbbc\" and \"addda\", both length 5. The answer 7 (\"abcbbca\") is the k = 3 result.",
+    "difficulty": "medium",
+    "pattern": "Sliding Window",
+    "companySurge": "MICROSOFT_SURGE",
+    "inspiredBy": "Longest Substring with At Most K Distinct Characters (sliding-window family of LeetCode 3) — https://www.interviewquery.com/guides/microsoft-software-engineer",
+    "parts": [
+      {
+        "id": "microsoft_longest_k_distinct_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Stream with O(k) memory",
+        "description": "The characters now arrive as a stream, so you can't revisit s[left]. You may store only O(k) state and must still report the best length.",
+        "options": [
+          "Store each char's last index; on k+1 distinct, evict the smallest",
+          "Store counts only; on k+1 distinct, evict the char seen first overall",
+          "Reset the window to start at the current char on k+1 distinct",
+          "Store counts only; shrink by decrementing the newest char's count"
+        ],
+        "correctIndex": 0,
+        "explanation": "The character with the earliest last index is the one to drop, and the new left edge is that index + 1. You can compute the length from indices without storing the string. Evicting the character seen first ignores later occurrences, and resetting at the current character discards valid characters still in the window.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "apple_queue_cycle_detection",
+    "title": "Looping Playback Queue",
+    "description": "An Apple Music up-next queue is a singly linked list. A bug may have looped it back on itself. Detect a cycle using O(1) extra memory.",
+    "type": "multiple_choice",
+    "options": [
+      "Slow pointer moves 1, fast moves 2; a cycle exists iff they meet",
+      "Store visited node addresses in a hash set; a repeat means a cycle",
+      "Two pointers both moving 1 step, started one node apart",
+      "A cycle exists iff some node's next pointer points to the head"
+    ],
+    "correctIndex": 0,
+    "explanation": "Inside a cycle the gap between the pointers shrinks by one each step, so they must meet. With no cycle, fast reaches null. A hash set works but uses O(n) memory, and pointers moving at the same speed never close the gap.",
+    "difficulty": "easy",
+    "pattern": "Linked List",
+    "companySurge": "APPLE_SURGE",
+    "inspiredBy": "LeetCode 141 Linked List Cycle (circular linked list question) — https://www.interviewquery.com/interview-guides/apple-software-engineer",
+    "parts": [
+      {
+        "id": "apple_queue_cycle_detection_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Find where the loop starts",
+        "description": "Now return the first node of the cycle, still in O(1) extra memory, so the bug can be traced.",
+        "options": [
+          "After they meet, move one pointer to head; step both by 1 until equal",
+          "Return the meeting point, since it is always the cycle's first node",
+          "After they meet, restart fast at head moving 2, slow moving 1",
+          "Measure cycle length L; the cycle starts L nodes from the head"
+        ],
+        "correctIndex": 0,
+        "explanation": "If the cycle starts a steps from the head, the meeting point is also a steps (mod the cycle length) before the start. So two pointers moving one step at a time, from head and from the meeting point, meet at the cycle start. The meeting point is usually somewhere else in the cycle.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "apple_framework_build_order",
+    "title": "Framework Build Order",
+    "description": "Xcode must build frameworks after their dependencies. Net and UI need Core. Media needs Net and UI. App needs Media and UI. Which is a valid build order?",
+    "type": "multiple_choice",
+    "options": [
+      "Core, Net, UI, Media, App",
+      "Core, UI, Media, Net, App",
+      "Core, Net, Media, UI, App",
+      "Net, Core, UI, Media, App"
+    ],
+    "correctIndex": 0,
+    "explanation": "Kahn's algorithm builds Core first, then Net and UI once their in-degree is 0, then Media, then App. Every other option builds something before one of its dependencies: Media before Net, Media before UI, or Net before Core.",
+    "difficulty": "medium",
+    "pattern": "Topological Sort",
+    "companySurge": "APPLE_SURGE",
+    "inspiredBy": "LeetCode 207/210 Course Schedule (topological sort with grouping constraints) — https://simplify.jobs/blog/apple-new-grad-software-engineer-2027",
+    "parts": [
+      {
+        "id": "apple_framework_build_order_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Parallel build rounds",
+        "description": "Each round, every framework whose dependencies are all built compiles in parallel. What is the minimum number of rounds?",
+        "options": [
+          "4 rounds",
+          "5 rounds",
+          "3 rounds",
+          "2 rounds"
+        ],
+        "correctIndex": 0,
+        "explanation": "Process Kahn's queue level by level: {Core}, {Net, UI}, {Media}, {App}. The round count equals the longest dependency chain, Core→Net→Media→App. Five rounds is the fully sequential build, which ignores the parallelism.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "netflix_lru_cache",
+    "title": "Artwork LRU Cache",
+    "description": "Netflix caches title artwork with a fixed capacity, evicting the least recently used entry. get and put must both be O(1). Which structure works?",
+    "type": "multiple_choice",
+    "options": [
+      "Hash map to nodes of a doubly linked list ordered by recency",
+      "Hash map to nodes of a singly linked list ordered by recency",
+      "Hash map plus a min-heap keyed by each entry's last access time",
+      "Hash map plus an array of keys; move accessed keys to the end"
+    ],
+    "correctIndex": 0,
+    "explanation": "The map finds a node in O(1), and the doubly linked list can unlink that node and move it to the front in O(1), and evicts from the tail. A singly linked list must walk from the head to find the predecessor, which is O(n). A heap makes every touch O(log n).",
+    "difficulty": "medium",
+    "pattern": "Linked List",
+    "companySurge": "NETFLIX_SURGE",
+    "inspiredBy": "LeetCode 146 LRU Cache (timed-cache follow-up) — https://www.1point3acres.com/interview/thread/1182562",
+    "parts": [
+      {
+        "id": "netflix_lru_cache_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Add a TTL",
+        "description": "Each entry now expires exactly 30 s after it was put. get must never return an expired value, and LRU eviction still applies at capacity.",
+        "options": [
+          "Store expiry per entry; on get, treat expired as a miss and delete",
+          "Run a background sweep every few seconds; get trusts what remains",
+          "Reset an entry's expiry each time get touches it, then return it",
+          "Evict by earliest expiry instead of recency; drop the LRU list"
+        ],
+        "correctIndex": 0,
+        "explanation": "Checking expiry on read guarantees get never returns a stale value, and the LRU list still handles capacity. A periodic sweep can leave expired entries visible between runs. Refreshing the expiry on get turns a fixed TTL into a sliding one, which isn't what was asked.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "netflix_unique_watch_time",
+    "title": "Unique Watch Minutes",
+    "description": "A viewer's playback sessions are half-open minute ranges [start, end). Overlapping replays count once. How many unique minutes were watched?",
+    "type": "multiple_choice",
+    "options": [
+      "23",
+      "29",
+      "26",
+      "22"
+    ],
+    "correctIndex": 0,
+    "explanation": "Sort by start and merge overlaps: [0,12), [20,30), [40,41), giving 12 + 10 + 1 = 23. Adding the raw lengths double-counts overlaps and gives 29. Treating the ranges as closed gives 26.",
+    "difficulty": "medium",
+    "pattern": "Intervals",
+    "companySurge": "NETFLIX_SURGE",
+    "inspiredBy": "LeetCode 56 Merge Intervals (log-aggregation style coding screen) — https://www.coditioning.com/blog/503/netflix-swe-coding-screen",
+    "code": "[[0,10],[5,12],[20,25],[24,30],[40,41]]",
+    "parts": [
+      {
+        "id": "netflix_unique_watch_time_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Unsorted live stream",
+        "description": "Sessions now arrive live, out of order, with unbounded millisecond timestamps. After each insert, report total unique watch time in about O(log n) amortized.",
+        "options": [
+          "Sorted map by start; merge overlapping neighbors, update a running total",
+          "Append each session, then re-sort and re-merge everything per insert",
+          "Merge each new session only with the most recently inserted one",
+          "Min-heap by start time; merge the new session with the heap's top"
+        ],
+        "correctIndex": 0,
+        "explanation": "A sorted map such as a TreeMap finds the neighbors that overlap the new session. Each merged interval is removed only once, so inserts are amortized O(log n), and the total changes by the newly covered length. Merging only with the latest arrival misses overlaps when sessions arrive out of order, and a heap can't find the neighbors either.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "stripe_ledger_net_balance",
+    "title": "Ledger Net Balances",
+    "description": "Stripe processes transfers A→B $30, B→C $20, C→A $10, and A→C $5. Using a hash map of net balances, what is C's final balance?",
+    "type": "multiple_choice",
+    "options": [
+      "+$15",
+      "+$25",
+      "+$10",
+      "−$15"
+    ],
+    "correctIndex": 0,
+    "explanation": "For each transfer, subtract from the sender and add to the receiver. C receives 20 + 5 and sends 10, so C ends at +15. Counting only incoming money gives +$25, the usual slip.",
+    "difficulty": "easy",
+    "pattern": "Hash Map",
+    "companySurge": "STRIPE_SURGE",
+    "inspiredBy": "Ledger / transaction aggregation exercise (hash-map aggregation) — https://www.coditioning.com/blog/802/stripe-swe-programming-exercise",
+    "parts": [
+      {
+        "id": "stripe_ledger_net_balance_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Retries and reordering",
+        "description": "Webhooks retry, so a transfer (each has a unique ID) may arrive twice, and events can arrive out of order. How do you keep balances exact?",
+        "options": [
+          "Keep a set of processed transfer IDs; skip repeats; sums are order-free",
+          "Treat transfers with the same sender, receiver, and amount as duplicates",
+          "Sort by timestamp, then drop consecutive events with equal amounts",
+          "Reject events whose timestamp is older than the last processed one"
+        ],
+        "correctIndex": 0,
+        "explanation": "Deduplicating by ID makes processing idempotent, and since addition is commutative, arrival order doesn't change the balances. Matching on sender, receiver, and amount drops legitimate repeat payments, such as two $5 coffees. Rejecting older timestamps throws away valid late events.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "stripe_api_rate_limiter",
+    "title": "Per-Key Rate Limiter",
+    "description": "Stripe allows at most 100 requests per API key in any rolling 60-second window. Which check enforces this exactly?",
+    "type": "multiple_choice",
+    "options": [
+      "Per-key queue of timestamps; drop those ≥ 60 s old; allow if size < 100",
+      "Per-key counter reset at each clock minute; allow if counter < 100",
+      "Per-key last-request time; allow only if 0.6 s have passed since it",
+      "One global timestamp queue shared by all keys; allow if size < 100"
+    ],
+    "correctIndex": 0,
+    "explanation": "A sliding log holds exactly the requests from the last 60 seconds, so its size is the rolling count. A fixed-minute counter lets through 200 requests across a minute boundary. Requiring 0.6 s between requests blocks legitimate bursts.",
+    "difficulty": "medium",
+    "pattern": "Sliding Window",
+    "companySurge": "STRIPE_SURGE",
+    "inspiredBy": "Rate limiter implementation (sliding window log) — https://www.vervecopilot.com/hot-blogs/stripe-leetcode-interview-questions",
+    "parts": [
+      {
+        "id": "stripe_api_rate_limiter_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Millions of keys",
+        "description": "Limits rise to 10,000 per minute across millions of keys, and storing timestamp queues costs too much memory. A smooth approximation is acceptable.",
+        "options": [
+          "Token bucket per key: store tokens and last refill time, refill lazily",
+          "Keep the timestamp queue but cap each queue at 1,000 entries",
+          "Binary search a sorted timestamp list instead of popping from it",
+          "One global token bucket shared by every API key on the server"
+        ],
+        "correctIndex": 0,
+        "explanation": "A token bucket stores two numbers per key. On each request it adds elapsed × rate tokens, capped at capacity, then spends one if available. Capping the queue makes the limit wrong, binary search still stores every timestamp, and a shared bucket lets one noisy key throttle everyone.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "uber_first_unique_ride",
+    "title": "First Unique Ride ID",
+    "description": "Ride IDs stream into Uber's dispatcher. Support add(id) and firstUnique(), which returns the oldest ID seen exactly once. Which design is efficient?",
+    "type": "multiple_choice",
+    "options": [
+      "Count map plus queue; pop the front while its count exceeds 1",
+      "Count map only; scan the map for a count of 1 on each query",
+      "Queue only; on a duplicate add, linearly remove the earlier copy",
+      "Hash set of seen IDs; return the earliest ID still in the set"
+    ],
+    "correctIndex": 0,
+    "explanation": "The queue keeps arrival order and the count map tells you which IDs are no longer unique. Each ID is popped at most once, so both operations are amortized O(1). A plain hash map doesn't keep arrival order, and a set can't tell an ID seen once from one seen twice.",
+    "difficulty": "medium",
+    "pattern": "Hash Map",
+    "companySurge": "UBER_SURGE",
+    "inspiredBy": "LeetCode 1429 First Unique Number — https://leetcode.com/discuss/post/8520134/uber-new-grad-sde-phone-screen-usa-first-k57o/",
+    "parts": [
+      {
+        "id": "uber_first_unique_ride_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Worst-case O(1)",
+        "description": "The SLA now requires every operation to be worst-case O(1), not amortized. How do you change the design?",
+        "options": [
+          "Count map plus doubly linked list of uniques; map each ID to its node",
+          "Keep the queue; its pops are already worst-case O(1) per call",
+          "Count map plus a min-heap of unique IDs keyed by arrival time",
+          "Count map plus singly linked list of uniques; unlink on duplicate"
+        ],
+        "correctIndex": 0,
+        "explanation": "When an ID becomes a duplicate, unlink its node from the doubly linked list in O(1). The head is always the answer, which is the same trick as an LRU cache. A single firstUnique call on the queue design can pop many stale IDs, and a singly linked list needs the predecessor to unlink.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "uber_fastest_eta",
+    "title": "Fastest Driver ETA",
+    "description": "Uber's road graph has directed edges weighted in minutes, shown below. What is the fastest route from A to D?",
+    "type": "multiple_choice",
+    "options": [
+      "7 min via A→B→D",
+      "10 min via A→C→B→D",
+      "11 min via A→C→D",
+      "14 min via A→B→C→D"
+    ],
+    "correctIndex": 0,
+    "explanation": "Dijkstra settles C at 1, then B at 3 (directly, since 3 beats 1+5), then D at 3+4 = 7. Always taking the cheapest outgoing edge goes A→C→B→D for 10, which is why you need a priority queue instead of a greedy walk.",
+    "difficulty": "medium",
+    "pattern": "Graph BFS / DFS",
+    "companySurge": "UBER_SURGE",
+    "inspiredBy": "LeetCode 743 Network Delay Time / Dijkstra (+ LeetCode 787 K-stops follow-up) — https://www.vervecopilot.com/blog/uber-leetcode-interview-questions",
+    "code": "A→B 3, A→C 1\nB→D 4, B→C 1\nC→D 10, C→B 5",
+    "parts": [
+      {
+        "id": "uber_fastest_eta_p2",
+        "partNumber": 2,
+        "title": "Follow-up: At most k stops",
+        "description": "Riders now want the cheapest route using at most k intermediate stops. Edge weights stay non-negative. What is the standard correct approach?",
+        "options": [
+          "Bellman-Ford for k+1 rounds, relaxing from a copy of the last round",
+          "Dijkstra keeping only the best cost per node, skipping paths over k",
+          "Bellman-Ford for k+1 rounds, relaxing in place on a single array",
+          "BFS by number of stops, keeping the first cost found per node"
+        ],
+        "correctIndex": 0,
+        "explanation": "Round i relaxes edges from the previous round's array, so after k+1 rounds you have the best cost using at most k+1 edges. Relaxing in place lets one round chain several edges and breaks the stop limit. Dijkstra with one best cost per node discards a pricier path that uses fewer stops, which may be the only one within k.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "airbnb_alien_dictionary",
+    "title": "Alien Dictionary Order",
+    "description": "Airbnb receives listing tags sorted by an unknown alphabet. You derive letter order from adjacent words, or return \"\" if no order is possible. Which input must return \"\"?",
+    "type": "multiple_choice",
+    "options": [
+      "[\"abc\", \"ab\"]",
+      "[\"ab\", \"abc\"]",
+      "[\"ba\", \"bc\", \"ac\"]",
+      "[\"cab\", \"cad\", \"bad\"]"
+    ],
+    "correctIndex": 0,
+    "explanation": "If a longer word comes before its own prefix, no alphabet can produce that order. Candidates who only compare the first differing letter miss this check. The other three inputs are consistent: a prefix may come first, and the remaining two give acyclic edges (b<a, a<c and c<b, b<d).",
+    "difficulty": "hard",
+    "pattern": "Topological Sort",
+    "companySurge": "AIRBNB_SURGE",
+    "inspiredBy": "LeetCode 269 Alien Dictionary — https://leetcode.com/discuss/post/232763/airbnb-swe-california-february-2019 and https://leetcode.com/discuss/interview-question/434620/Airbnb-or-Phone-or-Alien-Dictionary-and-Boxes-and-Candies",
+    "parts": [
+      {
+        "id": "airbnb_alien_dictionary_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Detect contradictions",
+        "description": "With letter edges built, you run Kahn's algorithm. Words like [\"a\",\"b\",\"a\"] create contradictory edges. How does Kahn's algorithm reveal that the input is invalid?",
+        "options": [
+          "Fewer letters are output than exist, so some letters sit in a cycle",
+          "No letter has in-degree zero at the start of the algorithm",
+          "Some letter has an in-degree greater than one at the start",
+          "Two adjacent words share the same first letter somewhere"
+        ],
+        "correctIndex": 0,
+        "explanation": "Letters on a cycle never reach in-degree zero, so they are never output and the result comes up short. Checking for a starting zero in-degree misses cycles when other letters, outside the cycle, do start at zero. An in-degree above one only means a letter has several predecessors, which is not a cycle.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "airbnb_flatten_2d_iterator",
+    "title": "Flatten 2D Iterator",
+    "description": "Airbnb pages listing IDs as a list of lists like [[1,2],[],[3],[],[]]. Implement next() and hasNext() without copying the data. Which design is correct?",
+    "type": "multiple_choice",
+    "options": [
+      "Row and column indices; hasNext skips empty rows before answering",
+      "Row and column indices; hasNext only checks row < number of rows",
+      "Row and column indices; next skips at most one empty row afterward",
+      "Copy every element into a single flat list inside the constructor"
+    ],
+    "correctIndex": 0,
+    "explanation": "hasNext must skip past empty rows, including trailing and back-to-back ones, before it answers. Otherwise it returns true at the trailing [] rows and next() throws. Skipping only one empty row fails on [],[], and copying works but was ruled out.",
+    "difficulty": "medium",
+    "pattern": "Two Pointers",
+    "companySurge": "AIRBNB_SURGE",
+    "inspiredBy": "LeetCode 251 Flatten 2D Vector (+ nested-list iterator follow-up) — https://interviewsolver.com/interview-questions/airbnb",
+    "parts": [
+      {
+        "id": "airbnb_flatten_2d_iterator_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Arbitrary nesting",
+        "description": "Lists can now nest to any depth, like [1,[2,[3,[]]],4]. You still may not pre-flatten everything. What structure drives the iterator?",
+        "options": [
+          "Stack of iterators; hasNext descends into lists until an integer is next",
+          "Queue of iterators, processing nested lists level by level",
+          "Row and column indices plus a third index for deeper lists",
+          "Recursively flatten everything into a list inside hasNext"
+        ],
+        "correctIndex": 0,
+        "explanation": "The stack mirrors the recursion: when the top iterator yields a list, push its iterator, and when an iterator is exhausted, pop it. This keeps depth-first order with O(depth) memory. A queue gives breadth-first order (1,4,2,…), and a fixed number of indices can't handle unbounded depth.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "spotify_cap_repeats",
+    "title": "Cap Character Repeats",
+    "description": "Spotify cleans artist tags by keeping at most k occurrences of each character, in original order (count per character, not per run). For s = \"mississippi\" and k = 2, what remains?",
+    "type": "multiple_choice",
+    "options": [
+      "\"missipp\"",
+      "\"mississippi\"",
+      "\"misp\"",
+      "\"missisipp\""
+    ],
+    "correctIndex": 0,
+    "explanation": "Keep a count map and emit a character only while its count is ≤ k: m, i, s, s, i, then the extra s's and i's are dropped, then p, p. Leaving the string unchanged comes from capping only adjacent runs, and \"missisipp\" is the off-by-one result that keeps k+1 of each.",
+    "difficulty": "easy",
+    "pattern": "Hash Map",
+    "companySurge": "SPOTIFY_SURGE",
+    "inspiredBy": "Remove duplicate characters allowing up to a max count to remain — https://dataford.io/interview-guides/spotify/software-engineer",
+    "parts": [
+      {
+        "id": "spotify_cap_repeats_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Cascading adjacent runs",
+        "description": "New rule: delete any run of exactly k adjacent equal characters, and repeat until none remain. For s = \"abbbaac\" and k = 3, what is left?",
+        "options": [
+          "\"c\"",
+          "\"aaac\"",
+          "\"ac\"",
+          "\"\""
+        ],
+        "correctIndex": 0,
+        "explanation": "Push (char, runCount) onto a stack and pop when the count reaches k. Removing \"bbb\" joins 'a' + \"aa\" into a new run of three, which also disappears, leaving \"c\" in one O(n) pass. \"aaac\" is what you get without the cascade.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "spotify_artist_hops",
+    "title": "Related Artist Hops",
+    "description": "Spotify's related-artists graph is unweighted and undirected. Find the fewest hops from artist S to artist T. Which approach is correct?",
+    "type": "multiple_choice",
+    "options": [
+      "BFS from S, stopping when T is first discovered",
+      "DFS from S, returning the first path that reaches T",
+      "DFS with a global visited set, returning the path length found",
+      "Union-Find over all edges, then report T's component size"
+    ],
+    "correctIndex": 0,
+    "explanation": "BFS explores nodes in order of distance, so the first time it reaches T is along a shortest path. DFS finds some path, often a long one, and a global visited set can block the shorter route. Union-Find only tells you whether S and T are connected.",
+    "difficulty": "medium",
+    "pattern": "Graph BFS / DFS",
+    "companySurge": "SPOTIFY_SURGE",
+    "inspiredBy": "Unweighted shortest path, BFS (graphs / hash maps focus) — https://interviewquery.com/interview-guides/spotify-software-engineer",
+    "parts": [
+      {
+        "id": "spotify_artist_hops_p2",
+        "partNumber": 2,
+        "title": "Follow-up: 100M-artist graph",
+        "description": "The graph now has 100M artists, average degree 50, and answers are usually within 6 hops. Plain BFS times out. What do you change?",
+        "options": [
+          "Bidirectional BFS, expanding the smaller frontier until they meet",
+          "Switch to DFS, since its lower memory use makes it faster here",
+          "Dijkstra with a heap so the nearest artists are expanded first",
+          "Precompute all-pairs distances with Floyd–Warshall, then look up"
+        ],
+        "correctIndex": 0,
+        "explanation": "Searching from both ends explores about 2·b^(d/2) nodes instead of b^d, roughly 250,000 vs 15.6 billion for b = 50 and d = 6. With unit weights, Dijkstra explores the same nodes as BFS and adds heap overhead. Floyd–Warshall is O(V³), impossible at 10^8 nodes.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "databricks_job_slot_picker",
+    "title": "Non-Adjacent Job Slots",
+    "description": "A Databricks scheduler can run batch jobs in hourly slots worth [6, 1, 2, 9, 4, 3] credits. Two adjacent slots can't both run. What is the maximum total?",
+    "type": "multiple_choice",
+    "options": [
+      "18",
+      "13",
+      "12",
+      "15"
+    ],
+    "correctIndex": 0,
+    "explanation": "With dp[i] = max(dp[i−1], dp[i−2] + v[i]), the best pick is 6 + 9 + 3 = 18. Taking every other slot gives 12 or 13, which misses that skipping two slots can pay off.",
+    "difficulty": "medium",
+    "pattern": "Dynamic Programming",
+    "companySurge": "DATABRICKS_SURGE",
+    "inspiredBy": "LeetCode 198 House Robber (+ LeetCode 213 circular) — https://www.coditioning.com/blog/4701/databricks-swe-technical-coding-screen",
+    "parts": [
+      {
+        "id": "databricks_job_slot_picker_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Slots wrap around",
+        "description": "The schedule is now a daily cycle: the last slot is adjacent to the first. Same values. What is the maximum total?",
+        "options": [
+          "15",
+          "18",
+          "13",
+          "12"
+        ],
+        "correctIndex": 0,
+        "explanation": "Solve the line twice, once without the last slot and once without the first, and take max(15, 13) = 15. The old answer, 18, uses 6 and 3, which are now adjacent.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "databricks_cidr_rule_match",
+    "title": "IP Rule Matching",
+    "description": "Databricks network ACLs use CIDR blocks like 10.1.0.0/16. With addresses as 32-bit integers, which check correctly decides whether ip is in base/p?",
+    "type": "multiple_choice",
+    "options": [
+      "(ip & mask) == (base & mask), mask = top p bits set",
+      "ip's dotted string starts with base's string up to the prefix",
+      "(ip & base) == base on the 32-bit integer values",
+      "abs(ip − base) < 2^(32 − p) on the 32-bit integer values"
+    ],
+    "correctIndex": 0,
+    "explanation": "Membership means the top p bits match, which is exactly the masked comparison. String prefixes fail: \"10.10.4.7\" starts with \"10.1\" but isn't in 10.1.0.0/16. The abs check also accepts addresses just below base.",
+    "difficulty": "medium",
+    "pattern": "Bit Manipulation",
+    "companySurge": "DATABRICKS_SURGE",
+    "inspiredBy": "IP / CIDR rule matching (bit masks, longest-prefix match) — https://www.coditioning.com/blog/4701/databricks-swe-technical-coding-screen",
+    "parts": [
+      {
+        "id": "databricks_cidr_rule_match_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Thousands of rules",
+        "description": "You now have 50,000 CIDR rules, and each IP must get its most specific (longest prefix) match. Lookups must not scan every rule. What structure works?",
+        "options": [
+          "Binary trie on address bits; walk ≤ 32 levels, keep the last rule seen",
+          "Sort rules by prefix length descending; return the first match",
+          "Hash map from base address to rule; look up the IP directly",
+          "Binary search sorted base addresses; take the nearest one below"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each trie level is one bit, so a lookup takes at most 32 steps, and the deepest rule passed is the longest match. Sorting by prefix length gives the right answer but scans O(R) rules per lookup. The nearest base below ip can be a block that doesn't contain it.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "bloomberg_next_right_pointers",
+    "title": "Link Level Neighbors",
+    "description": "A Bloomberg ticker-hierarchy tree is a perfect binary tree. Set each node's next pointer to its right neighbor on the same level, or null at the end. Which approach is correct?",
+    "type": "multiple_choice",
+    "options": [
+      "Level-order BFS; within each level, link each node to the next",
+      "DFS setting node.left.next = node.right at every node, nothing more",
+      "In-order traversal, linking each node to the next node visited",
+      "Post-order traversal, linking each node to the next node visited"
+    ],
+    "correctIndex": 0,
+    "explanation": "Processing one level at a time puts same-level neighbors next to each other in the queue. Setting only left.next = right never links across parents, such as a left subtree's right child to its right cousin. In-order and post-order sequences mix levels.",
+    "difficulty": "medium",
+    "pattern": "Tree Traversal",
+    "companySurge": "BLOOMBERG_SURGE",
+    "inspiredBy": "LeetCode 116 Populating Next Right Pointers in Each Node — https://leetcode.com/discuss/post/763847/bloomberg-software-engineer-new-grad-nyc-1xow/",
+    "parts": [
+      {
+        "id": "bloomberg_next_right_pointers_p2",
+        "partNumber": 2,
+        "title": "Follow-up: O(1) extra space",
+        "description": "Now use O(1) extra space, and the recursion stack counts as space. How do you link the tree?",
+        "options": [
+          "Walk each level via next pointers, wiring the level below as you go",
+          "BFS that caps the queue at one level, which counts as O(1) space",
+          "Recursive DFS, since a log-depth stack is effectively constant",
+          "Morris in-order traversal, threading right pointers temporarily"
+        ],
+        "correctIndex": 0,
+        "explanation": "Once level L is linked, walk it as a linked list and set child.left.next = child.right and child.right.next = child.next.left. That links level L+1 with only a few pointers. One level of a perfect tree holds up to n/2 nodes, so the queue isn't O(1), and recursion uses O(log n) stack.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "bloomberg_count_dag_paths",
+    "title": "Count Feed Routes",
+    "description": "Bloomberg routes market data through a DAG (adjacency below). How many distinct paths go from node 0 to node 4?",
+    "type": "multiple_choice",
+    "options": [
+      "3",
+      "2",
+      "4",
+      "5"
+    ],
+    "correctIndex": 0,
+    "explanation": "Backtracking DFS finds 0→1→3→4, 0→1→4, and 0→2→3→4. The common bug is a global visited set: once node 3 is visited through 1, the path through 2 is skipped and you get 2.",
+    "difficulty": "medium",
+    "pattern": "Backtracking",
+    "companySurge": "BLOOMBERG_SURGE",
+    "inspiredBy": "LeetCode 797 All Paths From Source to Target — https://leetcode.com/discuss/post/763847/bloomberg-software-engineer-new-grad-nyc-1xow/",
+    "code": "0: [1, 2]\n1: [3, 4]\n2: [3]\n3: [4]\n4: []",
+    "parts": [
+      {
+        "id": "bloomberg_count_dag_paths_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Count only, huge DAG",
+        "description": "Now you only need the number of paths, the DAG has 10^5 nodes, and counts can be astronomically large. What do you do?",
+        "options": [
+          "Memoize count(u) = sum of count(v) over u's edges: O(V + E)",
+          "Backtrack through every path, incrementing a counter at the target",
+          "BFS from 0, counting how many nodes can reach the target",
+          "Memoize a visited flag so each node is expanded only once"
+        ],
+        "correctIndex": 0,
+        "explanation": "Paths from u split by first edge, and a DAG has no cycles, so memoizing count(u) computes each node once (use big integers or a modulus). Enumerating paths is exponential. A bare visited flag throws away the counts that memoization is supposed to reuse.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "citadel_single_trade_profit",
+    "title": "Best Single Trade",
+    "description": "Citadel gives daily prices [9, 3, 6, 10, 1, 4, 2]. You may buy once and sell once later. What is the maximum profit?",
+    "type": "multiple_choice",
+    "options": [
+      "7",
+      "9",
+      "10",
+      "3"
+    ],
+    "correctIndex": 0,
+    "explanation": "Track the lowest price so far and the best price − min. Buying at 3 and selling at 10 gives 7. The answer 9 uses max − min, but 1 comes after 10, and 10 is the multi-trade total.",
+    "difficulty": "easy",
+    "pattern": "Sliding Window",
+    "companySurge": "CITADEL_SURGE",
+    "inspiredBy": "LeetCode 121 Best Time to Buy and Sell Stock — https://leetcode.com/discuss/post/1792523/citadel-screening-round-senior-software-engineer/",
+    "parts": [
+      {
+        "id": "citadel_single_trade_profit_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Unlimited trades, cooldown",
+        "description": "Now you may trade any number of times, holding at most one share, but after selling you must wait one day before buying. Same prices. What is the maximum profit?",
+        "options": [
+          "7",
+          "10",
+          "6",
+          "9"
+        ],
+        "correctIndex": 0,
+        "explanation": "Use state DP with hold, sold, and rest per day. 3→10 = 7 wins, because 3→6 then 1→4 = 6 and the cooldown blocks buying at 6 again. 10 is the no-cooldown greedy sum.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "citadel_trapping_rain_water",
+    "title": "Trapped Rain Water",
+    "description": "Bar heights are [4, 1, 0, 3, 2, 5, 0, 2], each bar 1 unit wide. How many units of rain water are trapped?",
+    "type": "multiple_choice",
+    "options": [
+      "12",
+      "10",
+      "18",
+      "17"
+    ],
+    "correctIndex": 0,
+    "explanation": "Each cell holds min(maxLeft, maxRight) − height. That gives 3+4+1+2 before the 5 and 2 after it, for 12. Using only the left max gives 18, only the right max gives 17, and stopping at the tallest bar gives 10.",
+    "difficulty": "hard",
+    "pattern": "Two Pointers",
+    "companySurge": "CITADEL_SURGE",
+    "inspiredBy": "LeetCode 42 Trapping Rain Water — https://www.jointaro.com/interviews/companies/citadel/trapping-rain-water/",
+    "parts": [
+      {
+        "id": "citadel_trapping_rain_water_p2",
+        "partNumber": 2,
+        "title": "Follow-up: O(1) extra space",
+        "description": "Drop the prefix and suffix max arrays. With two pointers and running leftMax and rightMax, which pointer do you move each step?",
+        "options": [
+          "The side whose running max is smaller; that max bounds its water",
+          "The side at the taller bar, since taller bars trap more water",
+          "Both pointers every step, adding min(leftMax, rightMax) − height",
+          "Always the left pointer, subtracting heights from one global max"
+        ],
+        "correctIndex": 0,
+        "explanation": "If leftMax < rightMax, the right side has a wall at least that tall, so the left cell's water is exactly leftMax − h. Moving the taller side instead computes water against a bound you don't know yet.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "janestreet_multiset_max",
+    "title": "Multiset With Max",
+    "description": "A Jane Street order tracker needs add(x), remove(x) for any present value, and max(), each in O(log n) amortized. Which design works?",
+    "type": "multiple_choice",
+    "options": [
+      "Max-heap plus a pending-deletion count map; discard lazily at the top",
+      "Max-heap; remove by searching the heap array for x and deleting it",
+      "One variable holding the max, updated on each add and remove",
+      "Sorted array; binary search to find positions for insert and remove"
+    ],
+    "correctIndex": 0,
+    "explanation": "remove(x) only increments a pending-deletion count. max() pops from the top while the top is marked deleted, and each element is popped at most once. Searching the heap array for x is O(n), and a single max variable can't recover the next max after the max is removed.",
+    "difficulty": "medium",
+    "pattern": "Heap / Priority Queue",
+    "companySurge": "JANESTREET_SURGE",
+    "inspiredBy": "Multiset design with removals (heap + lazy deletion) — https://www.interviewquery.com/interview-guides/jane-street-software-engineer",
+    "parts": [
+      {
+        "id": "janestreet_multiset_max_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Also support min()",
+        "description": "The trader now also needs min() with the same bounds. How do you extend the design?",
+        "options": [
+          "Add a min-heap with its own pending-deletion map; push adds to both",
+          "Read the max-heap's last array element, which is always the minimum",
+          "Share one deletion map between heaps, clearing on the first discard",
+          "Track the min in a variable; rescan the heap after any removal"
+        ],
+        "correctIndex": 0,
+        "explanation": "Each heap discards lazily on its own schedule, so each needs its own deletion counts. With a shared map, the first heap to discard x consumes the count, and the other heap later returns a removed value. The last array slot of a heap is just some leaf, not necessarily the minimum.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "janestreet_validate_bst",
+    "title": "Validate Order Tree",
+    "description": "A Jane Street price-level tree must be a strict BST (duplicates are invalid), like the one below. Which check validates any such tree correctly?",
+    "type": "multiple_choice",
+    "options": [
+      "Recurse with (low, high) bounds; each node lies strictly inside",
+      "Check every node is above its left child and below its right child",
+      "In-order traversal, checking each value is ≥ the previous one",
+      "BFS, checking each level's values are sorted from left to right"
+    ],
+    "correctIndex": 0,
+    "explanation": "Bounds carry every ancestor's constraint down the tree. 12 passes the local check against 5 but breaks 10's left-subtree bound, and the level-sorted check also misses it. Using ≥ in the in-order check lets duplicates through.",
+    "difficulty": "medium",
+    "pattern": "Tree Traversal",
+    "companySurge": "JANESTREET_SURGE",
+    "inspiredBy": "LeetCode 98 Validate Binary Search Tree (tree exercises reported) — https://www.interviewquery.com/interview-guides/jane-street-software-engineer",
+    "code": "       10\n      /  \\\n     5    15\n    / \\\n   2   12",
+    "parts": [
+      {
+        "id": "janestreet_validate_bst_p2",
+        "partNumber": 2,
+        "title": "Follow-up: O(1) space, 10^6 deep",
+        "description": "The tree is a degenerate chain of 10^6 nodes. Use O(1) extra space, counting the stack. You may modify the tree temporarily but must restore it.",
+        "options": [
+          "Morris in-order traversal, comparing each value to the previous one",
+          "Iterative in-order traversal with an explicit stack of ancestors",
+          "BFS carrying (node, low, high) tuples in a queue",
+          "Recursive bounds check, relying on tail-call optimization"
+        ],
+        "correctIndex": 0,
+        "explanation": "Morris traversal temporarily threads each predecessor's right pointer back to the current node and removes the thread later. It gives in-order order with O(1) extra space. An explicit stack is still O(h) = O(n) on a chain, and the bounds recursion makes two calls per node, so it isn't tail-recursive.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "openai_time_versioned_kv",
+    "title": "Versioned Config Store",
+    "description": "OpenAI tracks model config versions. set(key, value, t) arrives with increasing t per key. get(key, t) returns the value with the largest timestamp ≤ t, in O(log n). Which design works?",
+    "type": "multiple_choice",
+    "options": [
+      "Map key → list of (t, value); binary search the last t ≤ query",
+      "Map key → list of (t, value); binary search the first t ≥ query",
+      "Map (key, t) → value; return the exact match or empty",
+      "Map key → list; scan backward from the newest entry each get"
+    ],
+    "correctIndex": 0,
+    "explanation": "Appends keep each key's list sorted, so finding the last t ≤ query is an upper-bound search minus one. The first t ≥ query returns a future version, a classic off-by-one. Exact-match lookup misses queries that fall between versions, and a backward scan is O(n).",
+    "difficulty": "medium",
+    "pattern": "Binary Search",
+    "companySurge": "OPENAI_SURGE",
+    "inspiredBy": "LeetCode 981 Time Based Key-Value Store — https://www.hellointerview.com/blog/openai-coding-questions",
+    "parts": [
+      {
+        "id": "openai_time_versioned_kv_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Out-of-order writes",
+        "description": "Backfills now write versions with older timestamps, interleaved with normal writes. Writes and reads are both frequent. What changes?",
+        "options": [
+          "Per-key balanced BST or sorted map; floor lookup by timestamp",
+          "Keep appending; binary search still works on the unsorted list",
+          "Re-sort the key's list on every get, then binary search it",
+          "Per-key max-heap by timestamp; pop until the top is ≤ t"
+        ],
+        "correctIndex": 0,
+        "explanation": "A sorted map such as a TreeMap gives O(log n) inserts at any timestamp and an O(log n) floor lookup. Binary search on an unsorted list returns garbage, and re-sorting on every read costs O(n log n). Popping a heap destroys the data you need for later queries.",
+        "type": "multiple_choice"
+      }
+    ]
+  },
+  {
+    "id": "openai_spreadsheet_cycles",
+    "title": "Spreadsheet Formula Cycles",
+    "description": "You build a spreadsheet engine: cells reference other cells (below). Before evaluating, you run DFS over references to reject circular formulas. Which cycle rule is correct?",
+    "type": "multiple_choice",
+    "options": [
+      "Mark cells visiting or done; reaching a visiting cell is a cycle",
+      "Mark cells visited; reaching any visited cell is a cycle",
+      "Flag a cycle only when a formula references its own cell",
+      "Flag a cycle when two or more cells reference the same cell"
+    ],
+    "correctIndex": 0,
+    "explanation": "Only a cell still on the current DFS path (visiting) closes a loop. Here D1 reaches B1 twice, through A1 and directly, which is a diamond, not a cycle, so a plain visited flag falsely rejects it. A self-reference check misses indirect loops like A1→B1→A1.",
+    "difficulty": "medium",
+    "pattern": "Graph BFS / DFS",
+    "companySurge": "OPENAI_SURGE",
+    "inspiredBy": "Spreadsheet with cell-reference formulas: evaluation order and cycle detection — https://www.hellointerview.com/blog/openai-coding-questions",
+    "code": "A1 = B1 + C1\nB1 = C1 * 2\nC1 = 5\nD1 = A1 + B1",
+    "parts": [
+      {
+        "id": "openai_spreadsheet_cycles_p2",
+        "partNumber": 2,
+        "title": "Follow-up: Incremental recompute",
+        "description": "The user edits C1. Recompute only the cells affected by the change, and make sure none of them reads a stale value.",
+        "options": [
+          "Collect C1's transitive dependents; recompute them in topological order",
+          "Recompute only C1's direct dependents, A1 and B1",
+          "Recompute dependents in BFS discovery order starting from C1",
+          "Recompute every cell in the order the user first entered them"
+        ],
+        "correctIndex": 0,
+        "explanation": "With reverse edges you can collect A1, B1, and D1. Recomputing them in topological order guarantees every input is fresh, so B1 comes before A1. BFS order can compute A1 before B1 and read B1's old value, and direct dependents alone miss D1.",
+        "type": "multiple_choice"
+      }
+    ]
+  }
+]
